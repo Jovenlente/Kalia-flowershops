@@ -1,0 +1,304 @@
+{
+ "page": "index.html",
+ "partial": false,
+ "results": [
+  {
+   "w": 1440,
+   "rows": [
+    {
+     "name": "host CPU load (before/after)",
+     "value": "1/2 %",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "total transfer",
+     "value": "1822 KiB",
+     "verdict": "WARN",
+     "note": "html 3.6K  css 13.9K  js 21.3K  font 321.2K  img 1213.8K  other 248.2K"
+    },
+    {
+     "name": "requests",
+     "value": 24,
+     "verdict": "PASS",
+     "note": "24 by load"
+    },
+    {
+     "name": "images bytes",
+     "value": "1213.8 KiB",
+     "verdict": "WARN",
+     "note": "7 files"
+    },
+    {
+     "name": "largest image",
+     "value": "345.1 KiB",
+     "verdict": "PASS",
+     "note": "assets/hero-arrangement.jpg"
+    },
+    {
+     "name": "JS parsed",
+     "value": "55.4 KiB",
+     "verdict": "PASS",
+     "note": "5 files, 21.3K gz"
+    },
+    {
+     "name": "CSS",
+     "value": "13.9 KiB",
+     "verdict": "PASS",
+     "note": "4 files"
+    },
+    {
+     "name": "font families",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "Libre Franklin, Source Serif 4"
+    },
+    {
+     "name": "font files",
+     "value": 5,
+     "verdict": "WARN",
+     "note": "321.2K"
+    },
+    {
+     "name": "font bytes",
+     "value": "321.2 KiB",
+     "verdict": "FAIL",
+     "note": ""
+    },
+    {
+     "name": "images without width+height",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "below-fold images not lazy",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "oversized images (natural > 2.2x shown)",
+     "value": 5,
+     "verdict": "FAIL",
+     "note": "kalia-logo.png 958px for 100; event-flowers.jpg 800px for 302; gift-boxes.jpg 800px for 302"
+    },
+    {
+     "name": "WebGL live at load",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at bottom",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL peak live",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "0 contexts made in all"
+    },
+    {
+     "name": "long tasks",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "runs 1, , max 0ms"
+    },
+    {
+     "name": "blocking time",
+     "value": "0 ms",
+     "verdict": "PASS",
+     "note": "runs 1,  ms; at load 0ms"
+    },
+    {
+     "name": "FCP (CPU, relative)",
+     "value": "244 ms",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "LCP (CPU, relative)",
+     "value": "244 ms",
+     "verdict": "PASS",
+     "note": "img"
+    },
+    {
+     "name": "layout shift",
+     "value": "0.005",
+     "verdict": "PASS",
+     "note": "at load 0.005"
+    },
+    {
+     "name": "modules loaded, never mounted",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "broken requests",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "page height",
+     "value": "4.3 screens",
+     "verdict": "PASS",
+     "note": "DOM 297 nodes"
+    }
+   ]
+  },
+  {
+   "w": 390,
+   "rows": [
+    {
+     "name": "host CPU load (before/after)",
+     "value": "1/2 %",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "total transfer",
+     "value": "1577.1 KiB",
+     "verdict": "WARN",
+     "note": "html 3.6K  css 13.5K  js 21.3K  font 321.2K  img 1213.8K  other 3.6K"
+    },
+    {
+     "name": "requests",
+     "value": 23,
+     "verdict": "PASS",
+     "note": "20 by load"
+    },
+    {
+     "name": "images bytes",
+     "value": "1213.8 KiB",
+     "verdict": "WARN",
+     "note": "7 files"
+    },
+    {
+     "name": "largest image",
+     "value": "345.1 KiB",
+     "verdict": "PASS",
+     "note": "assets/hero-arrangement.jpg"
+    },
+    {
+     "name": "JS parsed",
+     "value": "55.4 KiB",
+     "verdict": "PASS",
+     "note": "5 files, 21.3K gz"
+    },
+    {
+     "name": "CSS",
+     "value": "13.5 KiB",
+     "verdict": "PASS",
+     "note": "4 files"
+    },
+    {
+     "name": "font families",
+     "value": 2,
+     "verdict": "PASS",
+     "note": "Libre Franklin, Source Serif 4"
+    },
+    {
+     "name": "font files",
+     "value": 5,
+     "verdict": "WARN",
+     "note": "321.2K"
+    },
+    {
+     "name": "font bytes",
+     "value": "321.2 KiB",
+     "verdict": "FAIL",
+     "note": ""
+    },
+    {
+     "name": "images without width+height",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "below-fold images not lazy",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "oversized images (natural > 2.2x shown)",
+     "value": 7,
+     "verdict": "FAIL",
+     "note": "kalia-logo.png 958px for 76; hero-arrangement.jpg 1200px for 350; event-flowers.jpg 800px for 350"
+    },
+    {
+     "name": "WebGL live at load",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL live at bottom",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "WebGL peak live",
+     "value": 0,
+     "verdict": "PASS",
+     "note": "0 contexts made in all"
+    },
+    {
+     "name": "long tasks",
+     "value": 1,
+     "verdict": "PASS",
+     "note": "runs 1, , max 71ms"
+    },
+    {
+     "name": "blocking time",
+     "value": "21 ms",
+     "verdict": "PASS",
+     "note": "runs 1,  ms; at load 21ms"
+    },
+    {
+     "name": "FCP (CPU, relative)",
+     "value": "164 ms",
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "LCP (CPU, relative)",
+     "value": "164 ms",
+     "verdict": "PASS",
+     "note": "img"
+    },
+    {
+     "name": "layout shift",
+     "value": "0.000",
+     "verdict": "PASS",
+     "note": "at load 0.000"
+    },
+    {
+     "name": "modules loaded, never mounted",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "broken requests",
+     "value": 0,
+     "verdict": "PASS",
+     "note": ""
+    },
+    {
+     "name": "page height",
+     "value": "7.6 screens",
+     "verdict": "PASS",
+     "note": "DOM 297 nodes"
+    }
+   ]
+  }
+ ]
+}

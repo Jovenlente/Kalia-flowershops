@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> KALIA FLOWERS | &amp; Gifting</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            background-color: #fdf8fa; /* Soft pastel blush-cream */
+            color: #4a4453; /* Deep plum-charcoal for readable text */
+            line-height: 1.6;
+        }
+        header {
+            background-color: #f3e5f5; /* Pastel lavender */
+            color: #5e4b73;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e1bee7;
+        }
+        header h1 {
+            margin: 0;
+            line-height: 0;
+        }
+        .brand-logo {
+            display: block;
+            width: 140px;
+            height: auto;
+        }
+        nav a {
+            color: #5e4b73;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        nav a:hover {
+            color: #b56576; /* Muted pastel rose */
+        }
+        .hero {
+            background: linear-gradient(135deg, #fce4ec 0%, #e8eaf6 100%); /* Pastel pink to periwinkle gradient */
+            color: #4a4453;
+            text-align: center;
+            padding: 55px 20px;
+            border-bottom: 3px solid #f8bbd0;
+        }
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #8e5572; /* Soft berry-rose */
+        }
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 22px auto;
+            color: #5c5466;
+        }
+        .btn-gold {
+            background-color: #f8bbd0; /* Pastel pink button */
+            color: #4a2c3a;
+            padding: 11px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            border: 1px solid #f48fb1;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-gold:hover {
+            background-color: #f48fb1;
+        }
+        .btn-lavender {
+            background-color: #e1bee7;
+            color: #4a355c;
+            padding: 9px 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            border: 1px solid #ce93d8;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-lavender:hover {
+            background-color: #ce93d8;
+        }
+        main {
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+        .center-box {
+            text-align: center;
+        }
+        .section-title {
+            color: #5e4b73;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #f8bbd0;
+            display: inline-block;
+            padding-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .section-subtitle {
+            color: #7a7285;
+            font-size: 14px;
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        /* Upload / Add Product Panel */
+        .upload-toggle-bar {
+            text-align: right;
+            margin-bottom: 16px;
+        }
+        .upload-panel {
+            display: none;
+            background: #ffffff;
+            border: 2px dashed #ce93d8;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(181, 142, 189, 0.12);
+        }
+        .upload-panel h3 {
+            margin-top: 0;
+            color: #5e4b73;
+            font-size: 17px;
+        }
+        .upload-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        /* Product Showcase Cards */
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+        .card {
+            background: #ffffff;
+            color: #4a4453;
+            border: 1px solid #e1bee7;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(181, 142, 189, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(181, 142, 189, 0.22);
+        }
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            overflow: hidden;
+        }
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .item-code-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #f3e5f5;
+            color: #5e4b73;
+            border: 1px solid #ce93d8;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 9px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+        .card-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+        .card h3 {
+            color: #8e5572;
+            margin-top: 0;
+            margin-bottom: 6px;
+            font-size: 18px;
+        }
+        .card p {
+            color: #6b6375;
+            font-size: 13.5px;
+            margin-top: 0;
+        }
+        .price {
+            font-weight: bold;
+            color: #7b5ea7;
+            font-size: 17px;
+            margin: 10px 0 12px 0;
+        }
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .card-actions .btn-gold {
+            flex-grow: 1;
+            text-align: center;
+        }
+        .btn-delete-item {
+            background: #ffebee;
+            color: #a94442;
+            border: 1px solid #ef9a9a;
+            border-radius: 5px;
+            padding: 10px 11px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .btn-delete-item:hover {
+            background: #ffcdd2;
+        }
+
+        /* Booking / Order Form */
+        .booking-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            border: 2px solid #e1bee7;
+            box-shadow: 0 4px 14px rgba(181, 142, 189, 0.12);
+            max-width: 720px;
+            margin: 0 auto 45px auto;
+        }
+        .item-picker {
+            border: 1px solid #f3e5f5;
+            border-radius: 6px;
+            padding: 15px;
+            background: #fbf7fc;
+            margin-bottom: 20px;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f3e5f5;
+            gap: 10px;
+        }
+        .item-row:last-child {
+            border-bottom: none;
+        }
+        .item-info strong {
+            color: #5e4b73;
+            display: block;
+        }
+        .row-code {
+            display: inline-block;
+            background: #f3e5f5;
+            color: #6a4c93;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 1px 7px;
+            border-radius: 4px;
+            margin-right: 6px;
+            border: 1px solid #e1bee7;
+        }
+        .item-info span {
+            font-size: 13px;
+            color: #7a7285;
+        }
+        .qty-input {
+            width: 75px;
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #d1c4e9;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #4a4453;
+            background-color: #ffffff;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #5e4b73;
+            font-size: 14px;
+        }
+        input[type="text"], input[type="number"], input[type="date"], input[type="file"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d1c4e9;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+            color: #4a4453;
+            background-color: #ffffff;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #f48fb1;
+            box-shadow: 0 0 0 3px rgba(248, 187, 208, 0.35);
+        }
+        .estimate-banner {
+            background-color: #e8f5e9;
+            border-left: 4px solid #a5d6a7;
+            padding: 14px 16px;
+            margin: 18px 0;
+            font-weight: bold;
+            color: #3b6944;
+            font-size: 17px;
+            border-radius: 0 5px 5px 0;
+        }
+        .receipt-box {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #f3e5f5;
+            color: #4a4453;
+            border: 1px solid #ce93d8;
+            border-radius: 8px;
+        }
+        footer {
+            background-color: #f3e5f5;
+            color: #5e4b73;
+            text-align: center;
+            padding: 24px;
+            font-size: 14px;
+            border-top: 2px solid #e1bee7;
+        }
+        footer strong {
+            color: #8e5572;
+        }
+        @media (max-width: 700px) {
+            .brand-logo {
+                width: 120px;
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            nav a {
+                margin: 0 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><img class="brand-logo" src="assets/kalia-logo.png" alt="Kalia Presents — Kalia Flower Shop &amp; Gifts" width="958" height="952"></h1>
+        <nav>
+            <a href="#catalog">Products &amp; Showcase</a>
+            <a href="#booking">Order Form</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Corporate Floral &amp; Executive Gifting Solutions</h2>
+        <p>Browse our B2B product showcase with item codes below, select your quantities, and submit your booking request directly online.</p>
+        <a href="#booking" class="btn-gold">Start B2B Order</a>
+    </section>
+
+    <main>
+        <!-- STEP 1: PRODUCT SHOWCASE WITH ITEM CODES & UPLOAD -->
+        <div class="center-box" id="catalog">
+            <h2 class="section-title">1. Product Showcase &amp; B2B Packages</h2>
+            <p class="section-subtitle">Reference the <strong>Item Code</strong> on each arrangement when ordering or requesting custom colors.</p>
+        </div>
+
+        <!-- Button to open Add/Upload Product Form -->
+        <div class="upload-toggle-bar">
+            <button type="button" class="btn-lavender" onclick="toggleUploadPanel()">+ Upload / Add New Product</button>
+        </div>
+
+        <!-- Upload / Add New Product Box -->
+        <div class="upload-panel" id="upload-panel">
+            <h3>Upload New Product to Showcase</h3>
+            <form id="add-product-form" onsubmit="addNewProduct(event)">
+                <div class="upload-grid">
+                    <div>
+                        <label for="new-code">Item Code (SKU):</label>
+                        <input type="text" id="new-code" placeholder="e.g., KFS-105" required>
+                    </div>
+                    <div>
+                        <label for="new-name">Product Name:</label>
+                        <input type="text" id="new-name" placeholder="e.g., Pastel Rose Table Trio" required>
+                    </div>
+                    <div>
+                        <label for="new-price">Price (₱):</label>
+                        <input type="number" id="new-price" min="1" placeholder="e.g., 1800" required>
+                    </div>
+                    <div>
+                        <label for="new-unit">Unit Label:</label>
+                        <input type="text" id="new-unit" placeholder="e.g., set, box, bouquet" value="set" required>
+                    </div>
+                </div>
+
+                <div class="upload-grid">
+                    <div>
+                        <label for="new-image">Upload Product Photo:</label>
+                        <input type="file" id="new-image" accept="image/*">
+                    </div>
+                    <div>
+                        <label for="new-desc">Short Description:</label>
+                        <input type="text" id="new-desc" placeholder="e.g., Soft blush roses and eucalyptus in ceramic vase" required>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn-lavender" onclick="toggleUploadPanel()">Cancel</button>
+                    <button type="submit" class="btn-gold">Save &amp; Add to Showcase</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Dynamic Showcase Grid -->
+        <div class="catalog" id="catalog-grid"></div>
+
+        <!-- STEP 2: SIMPLE ORDER & BOOKING FORM -->
+        <div class="booking-box" id="booking">
+            <div class="center-box">
+                <h2 class="section-title">2. Fill Out Booking Details</h2>
+            </div>
+
+            <form id="order-form" onsubmit="submitOrder(event)">
+                <!-- PALITAN ITO NG ACCESS KEY GALING SA [WEB3FORMS.COM](http://web3forms.com/) -->
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <input type="hidden" name="subject" value="New B2B Order - Kalia Flower Shop and Gifts">
+                <input type="hidden" id="hidden-order-summary" name="Order_Summary" value="">
+                <input type="hidden" id="hidden-total" name="Estimated_Total" value="₱0">
+
+                <label>Select Quantities (Ilagay ang bilang ng gusto):</label>
+                <div class="item-picker" id="item-picker-list"></div>
+
+                <div class="estimate-banner" id="estimate-display">
+                    Estimated Total: ₱0
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company / Organization Name:</label>
+                    <input type="text" id="company" name="Company_Name" placeholder="e.g., Acme Corp Philippines" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-person">Contact Person &amp; Position:</label>
+                    <input type="text" id="contact-person" name="Contact_Person" placeholder="e.g., Maria Santos - HR Manager" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Corporate Email or Mobile / Viber:</label>
+                    <input type="text" id="email" name="Client_Contact" placeholder="[maria@company.com](mailto:maria@company.com) / 0917-xxx-xxxx" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-date">Target Delivery / Event Date:</label>
+                    <input type="date" id="event-date" name="Target_Date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes (Item codes, color motif, ribbon message, delivery address):</label>
+                    <textarea id="notes" name="Notes" rows="3" placeholder="Preferred color theme, card message, or delivery address..."></textarea>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-gold" style="width: 100%;">Submit B2B Order Request</button>
+            </form>
+
+            <div id="order-receipt" class="receipt-box"></div>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <p><strong>Kalia Flower Shop and Gifts</strong> | Corporate &amp; B2B Floral Partner</p>
+        <p>Inquiries &amp; Custom Quotes: [kaliaflowers@example.com](mailto:kaliaflowers@example.com) | Metro Manila Delivery</p>
+    </footer>
+
+    <script>
+        // Default Showcase Products with Item Codes
+        const defaultProducts = [
+            {
+                id: "prod-1",
+                code: "KFS-101",
+                name: "Corporate Event Styling",
+                price: 5000,
+                unit: "set",
+                desc: "Centerpieces, stage arrangements, and reception florals for launches, conferences, and company events.",
+                image: "[https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80)",
+                isCustom: false
+            },
+            {
+                id: "prod-2",
+                code: "KFS-102",
+                name: "Executive Gift Boxes",
+                price: 1200,
+                unit: "box",
+                desc: "Preserved blooms paired with premium treats—ideal for VIP clients, milestones, and employee appreciation.",
+                image: "[https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80)",
+                isCustom: false
+            },
+            {
+                id: "prod-3",
+                code: "KFS-103",
+                name: "Weekly Office Subscription",
+                price: 3500,
+                unit: "week",
+                desc: "Fresh lobby and front-desk arrangements delivered and refreshed every Monday morning.",
+                image: "[https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80)",
+                isCustom: false
+            },
+            {
+                id: "prod-4",
+                code: "KFS-104",
+                name: "Inaugural / Sympathy Standee",
+                price: 2500,
+                unit: "standee",
+                desc: "Elegant standing floral arrangement with custom printed ribbon banner for store openings or tributes.",
+                image: "[https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=600&q=80](https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=600&q=80)",
+                isCustom: false
+            }
+        ];
+
+        // Load saved custom uploads from browser storage
+        function getProducts() {
+            const saved = JSON.parse(localStorage.getItem("kalia_custom_products") || "[]");
+            return [...defaultProducts, ...saved];
+        }
+
+        function saveCustomProducts(customList) {
+            localStorage.setItem("kalia_custom_products", JSON.stringify(customList));
+        }
+
+        // Render both the Showcase Cards and the Booking Form Quantity Rows
+        function renderProducts() {
+            const products = getProducts();
+            const catalogGrid = document.getElementById("catalog-grid");
+            const pickerList = document.getElementById("item-picker-list");
+
+            // Preserve current quantities before re-rendering
+            const currentQuantities = {};
+            products.forEach(p => {
+                const existingInput = document.getElementById("qty-" + [p.id](http://p.id/));
+                if (existingInput) {
+                    currentQuantities[[p.id](http://p.id/)] = existingInput.value;
+                }
+            });
+
+            catalogGrid.innerHTML = "";
+            pickerList.innerHTML = "";
+
+            products.forEach(product => {
+                // 1. Showcase Card
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <div>
+                        <div class="card-img-wrap">
+                            <span class="item-code-badge">${product.code}</span>
+                            <img src="${product.image}" alt="${[product.name](http://product.name/)}" onerror="this.src='[https://placehold.co/600x400/fce4ec/8e5572?text=${encodeURIComponent(product.code)}](https://placehold.co/600x400/fce4ec/8e5572?text=$%7BencodeURIComponent(product.code)%7D)'">
+                        </div>
+                        <div class="card-body">
+                            <div>
+                                <h3>${[product.name](http://product.name/)}</h3>
+                                <p>${product.desc}</p>
+                            </div>
+                            <div>
+                                <div class="price">₱${product.price.toLocaleString()} / ${product.unit}</div>
+                                <div class="card-actions">
+                                    <button type="button" class="btn-gold" onclick="addOne('qty-${[product.id](http://product.id/)}')">+ Add to Order</button>
+                                    ${product.isCustom ? `<button type="button" class="btn-delete-item" title="Remove item" onclick="deleteCustomProduct('${[product.id](http://product.id/)}')">✕</button>` : ""}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                catalogGrid.appendChild(card);
+
+                // 2. Booking Form Quantity Row
+                const row = document.createElement("div");
+                row.className = "item-row";
+                const savedQty = currentQuantities[[product.id](http://product.id/)] || 0;
+                row.innerHTML = `
+                    <div class="item-info">
+                        <strong><span class="row-code">${product.code}</span>${[product.name](http://product.name/)}</strong>
+                        <span>₱${product.price.toLocaleString()} per ${product.unit}</span>
+                    </div>
+                    <input type="number" id="qty-${[product.id](http://product.id/)}" class="qty-input" value="${savedQty}" min="0" onchange="calculateTotal()" onkeyup="calculateTotal()">
+                `;
+                pickerList.appendChild(row);
+            });
+
+            calculateTotal();
+        }
+
+        function toggleUploadPanel() {
+            const panel = document.getElementById("upload-panel");
+            panel.style.display = panel.style.display === "block" ? "none" : "block";
+        }
+
+        function addNewProduct(event) {
+            event.preventDefault();
+
+            const code = document.getElementById("new-code").value.trim().toUpperCase();
+            const name = document.getElementById("new-name").value.trim();
+            const price = Number(document.getElementById("new-price").value);
+            const unit = document.getElementById("new-unit").value.trim() || "set";
+            const desc = document.getElementById("new-desc").value.trim();
+            const fileInput = document.getElementById("new-image");
+
+            const finalizeSave = (imageDataUrl) => {
+                const customList = JSON.parse(localStorage.getItem("kalia_custom_products") || "[]");
+                customList.push({
+                    id: "custom-" + Date.now(),
+                    code: code,
+                    name: name,
+                    price: price,
+                    unit: unit,
+                    desc: desc,
+                    image: imageDataUrl,
+                    isCustom: true
+                });
+                saveCustomProducts(customList);
+                document.getElementById("add-product-form").reset();
+                toggleUploadPanel();
+                renderProducts();
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    finalizeSave(e.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                // Fallback pastel placeholder if no photo uploaded
+                finalizeSave(`[https://placehold.co/600x400/fce4ec/8e5572?text=${encodeURIComponent(code](https://placehold.co/600x400/fce4ec/8e5572?text=$%7BencodeURIComponent(code) + " - " + name)}`);
+            }
+        }
+
+        function deleteCustomProduct(id) {
+            if (!confirm("Remove this uploaded product from the showcase?")) return;
+            const customList = JSON.parse(localStorage.getItem("kalia_custom_products") || "[]");
+            const updated = customList.filter(item => [item.id](http://item.id/) !== id);
+            saveCustomProducts(updated);
+            renderProducts();
+        }
+
+        function addOne(inputId) {
+            let input = document.getElementById(inputId);
+            if (!input) return;
+            input.value = Number(input.value) + 1;
+            calculateTotal();
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function calculateTotal() {
+            const products = getProducts();
+            let total = 0;
+            let summaryList = [];
+
+            products.forEach(product => {
+                const qtyInput = document.getElementById("qty-" + [product.id](http://product.id/));
+                const qty = qtyInput ? (Number(qtyInput.value) || 0) : 0;
+                if (qty > 0) {
+                    const subtotal = qty * product.price;
+                    total += subtotal;
+                    summaryList.push(`[${product.code}] ${qty}x ${[product.name](http://product.name/)} (₱${subtotal.toLocaleString()})`);
+                }
+            });
+
+            let formattedTotal = "₱" + total.toLocaleString();
+            document.getElementById("estimate-display").textContent = "Estimated Total: " + formattedTotal;
+            document.getElementById("hidden-order-summary").value = summaryList.length > 0 ? summaryList.join(" | ") : "No items selected";
+            document.getElementById("hidden-total").value = formattedTotal;
+        }
+
+        async function submitOrder(event) {
+            event.preventDefault();
+            calculateTotal();
+
+            let summary = document.getElementById("hidden-order-summary").value;
+            if (summary === "No items selected") {
+                alert("Pumili muna ng kahit 1 package o ilagay ang quantity bago mag-submit.");
+                return;
+            }
+
+            let form = document.getElementById("order-form");
+            let btn = document.getElementById("submit-btn");
+            let receipt = document.getElementById("order-receipt");
+
+            btn.textContent = "Sending Order...";
+            btn.disabled = true;
+
+            let formData = new FormData(form);
+            let object = Object.fromEntries(formData);
+            let json = JSON.stringify(object);
+
+            try {
+                let response = await fetch("[https://api.web3forms.com/submit](https://api.web3forms.com/submit)", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: json
+                });
+
+                let result = await response.json();
+
+                if (result.success) {
+                    receipt.style.display = "block";
+                    receipt.innerHTML =
+                        "<strong style='color: #8e5572; font-size: 16px;'>Booking Request Submitted!</strong><br>" +
+                        "Salamat, <strong>" + object.Company_Name + "</strong>!<br>" +
+                        "Items: " + object.Order_Summary + "<br>" +
+                        "Estimated Total: <strong>" + object.Estimated_Total + "</strong><br>" +
+                        "Makikipag-ugnayan ang Kalia Flower Shop and Gifts sa inyo para sa confirmation.";
+                    form.reset();
+                    renderProducts();
+                } else {
+                    alert("May problema sa pag-send. Siguraduhing tama ang Web3Forms Access Key.");
+                }
+            } catch (error) {
+                alert("Network error. Siguraduhing may internet connection ka.");
+            } finally {
+                btn.textContent = "Submit B2B Order Request";
+                btn.disabled = false;
+            }
+        }
+
+        // Initialize showcase on page load
+        renderProducts();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Corporate flowers, event arrangements and thoughtful gifts from Kalia. Browse collections and enquire on WhatsApp or email in Ras Al Khaima, UAE.">
+  <meta name="theme-color" content="#9b711d">
+  <meta property="og:title" content="Kalia | Flowers & thoughtful gifts">
+  <meta property="og:description" content="Floral arrangements for your workplace, your people and your occasions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-arrangement.jpg">
+  <title>Kalia | Flowers & thoughtful gifts</title>
+  <link rel="icon" type="image/png" href="assets/kalia-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<!-- Service / client-selected ivory and gold / Source Serif 4 + Libre Franklin / split hero / word-highlight in the process section. -->
+<header class="site-header nav"><a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap header-inner">
+    <a class="brand nav__brand" href="#home" aria-label="Kalia home"><img src="assets/kalia-logo.png" alt="Kalia Presents" width="958" height="952" data-source="client"></a>
+    <nav aria-label="Main navigation" class="desktop-nav">
+      <a href="#catalog">Our collections</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#approach">The Kalia touch</a>
+    </nav>
+    <a class="btn btn--primary header-order" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#catalog">Our collections</a><a href="#gallery">Gallery</a><a href="#approach">The Kalia touch</a><a href="#contact">Contact us</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="home" data-enter style="--h:1">
+    <div class="wrap hero-grid grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="gold-rule"></span> Kalia Flower Shop &amp; Gifts</p>
+        <h1>Flowers for<br>your business.<br><em>Gifts for your people.</em></h1>
+        <p class="lead">From the office reception to a client's celebration, make room for something thoughtful.</p>
+        <div class="hero-actions"><a href="#catalog" class="btn btn--primary">See our collections <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="note-mark" aria-hidden="true">✳</span><p>Corporate florals &amp; gifting<br><span>Flowers &amp; gifts in Ras Al Khaima, UAE</span></p></div>
+      </div>
+      <div class="hero-visual frame"><img src="assets/hero-arrangement.jpg" alt="Blush roses, white hydrangeas and eucalyptus arranged in a glass vase" width="1200" height="1800" fetchpriority="high" data-source="stand-in" data-subject="flower arrangement"></div>
+    </div>
+    <div class="wrap hero-bottom"><span>For your workplace. For your occasions.</span><a href="#catalog" aria-label="Scroll to collections">Scroll to collections <span aria-hidden="true">↓</span></a></div>
+  </section>
+
+  <section class="collection-section" id="catalog" style="--h:1">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">The collections</p><h2>Flowers &amp; gifts,<br><em>with someone in mind.</em></h2></div></div>
+      <div class="catalog" id="catalog-grid"></div>
+      <noscript><p>Please enable JavaScript to browse products and choose WhatsApp or email to enquire.</p></noscript>
+      <div class="catalog-bottom"><p>Choose a product, then enquire on WhatsApp or email.</p></div>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="gallery">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">Our gallery</p><h2>A little look at <em>our flowers.</em></h2></div>
+        <p>Fresh blooms and thoughtful details from Kalia Presents.</p>
+      </div>
+      <div class="gallery-preview" id="gallery-preview"></div>
+      <button class="btn btn--secondary gallery-open" id="gallery-open" type="button">Show more photos</button>
+      <dialog class="gallery-dialog" id="gallery-dialog" aria-labelledby="gallery-dialog-title">
+        <div class="gallery-dialog-content">
+          <div class="gallery-dialog-heading">
+            <h2 id="gallery-dialog-title">Our gallery</h2>
+            <button class="gallery-minimize" id="gallery-minimize" type="button" aria-label="Minimize gallery">
+              <span>Minimize</span><span class="gallery-minimize-icon" aria-hidden="true">−</span>
+            </button>
+          </div>
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <button class="btn btn--secondary gallery-load-more" id="gallery-load-more" type="button" hidden>Load more photos</button>
+        </div>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="approach-section" id="approach" data-moment="word-highlight" style="--h:1">
+    <div class="wrap approach-grid grid">
+      <div class="approach-photo frame"><img src="assets/img/photo-m138226685-1200.webp" alt="Hands trimming fresh stems at a florist's workbench" width="1200" height="800" loading="lazy" decoding="async" data-source="library-057" data-subject="hands"></div>
+      <div class="approach-copy"><p class="eyebrow">The Kalia touch</p><h2>Your flowers, your details.</h2><p class="mo-wh__text">The colour of the flowers. The message on the card. <strong>The person you have in mind.</strong></p><p class="approach-detail">Tell us your colour motif, ribbon message and occasion on WhatsApp or email. We can discuss the details with you.</p><a class="link" href="#contact">Contact us <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" style="--h:1">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">Let's talk flowers</p><h2>A personal touch,<br><em>one conversation away.</em></h2></div><p>Choose a product and contact us.<br>We'll help you with the details.</p></div>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <span class="contact-number" aria-hidden="true">01 / Message</span>
+          <h3>Chat on WhatsApp</h3>
+          <p>Ask about an arrangement, share your occasion or discuss a custom gift.</p>
+          <a class="contact-detail" href="https://wa.me/971568908747" target="_blank" rel="noopener noreferrer" data-contact-whatsapp>056 890 8747</a>
+          <a class="btn btn--primary" href="https://wa.me/971568908747" target="_blank" rel="noopener noreferrer" data-contact-whatsapp>Chat on WhatsApp <span aria-hidden="true">&#8599;</span></a>
+        </article>
+        <article class="contact-card">
+          <span class="contact-number" aria-hidden="true">02 / Email</span>
+          <h3>Send us an email</h3>
+          <p>Share your product choice, colour palette and any details you have in mind.</p>
+          <a class="contact-detail email-address" href="mailto:kaliapresent@gmail.com" data-contact-email>kaliapresent@gmail.com</a>
+          <a class="btn btn--secondary" href="mailto:kaliapresent@gmail.com" data-contact-email>Email Kalia <span aria-hidden="true">&#8599;</span></a>
+        </article>
+        <article class="contact-card visit-card">
+          <span class="contact-number" aria-hidden="true">03 / Visit</span>
+          <h3>Find our shop</h3>
+          <p>Visit Kalia in Ras Al Khaima.</p>
+          <address>Shop 1 Al Sakhil St. Ras Al Khaima UAE</address>
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Shop%201%20Al%20Sakhil%20St.%20Ras%20Al%20Khaima%20UAE" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">&#8599;</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="closing">
+  <div class="wrap footer-main"><div><p class="footer-wordmark">KALIA<span>Flower Shop &amp; Gifts</span></p><p>Flowers and thoughtful gifts<br>in Ras Al Khaima, UAE.</p></div><div class="footer-links"><a href="https://wa.me/971568908747" target="_blank" rel="noopener noreferrer" data-contact-whatsapp>WhatsApp &middot; 056 890 8747</a><a href="mailto:kaliapresent@gmail.com" data-contact-email>kaliapresent@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61596657900448" target="_blank" rel="noopener noreferrer" aria-label="Kalia Presents on Facebook">Facebook</a><a href="https://www.instagram.com/kalia_presents/" target="_blank" rel="noopener noreferrer" aria-label="Kalia Presents on Instagram">Instagram</a><address>Shop 1 Al Sakhil St. Ras Al Khaima UAE</address></div></div>
+  <div class="wrap footer-bottom"><span>© <span id="copyright-year">2026</span> Kalia Flower Shop &amp; Gifts</span><a href="credits.html">Photo credits</a></div>
+</footer>
+<script type="module">
+  if (location.protocol !== 'file:') {
+    import('./assets/motion/motion.js');
+    import('./assets/moments/moments.js');
+  }
+</script>
+</body>
+</html>

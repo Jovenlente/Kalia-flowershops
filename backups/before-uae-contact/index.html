@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Corporate flowers, event arrangements and thoughtful gifts from Kalia. Browse collections and plan your floral order.">
+  <meta name="theme-color" content="#263d32">
+  <meta property="og:title" content="Kalia | Flowers & thoughtful gifts">
+  <meta property="og:description" content="Floral arrangements for your workplace, your people and your occasions.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-arrangement.jpg">
+  <title>Kalia | Flowers & thoughtful gifts</title>
+  <link rel="icon" type="image/png" href="assets/kalia-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<!-- Service / client-selected ivory, botanical green and gold / Source Serif 4 + Libre Franklin / split hero / word-highlight in the process section. -->
+<header class="site-header nav"><a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap header-inner">
+    <a class="brand nav__brand" href="#home" aria-label="Kalia home"><img src="assets/kalia-logo.png" alt="Kalia Presents" width="958" height="952" data-source="client"></a>
+    <nav aria-label="Main navigation" class="desktop-nav">
+      <a href="#catalog">Our collections</a>
+      <a href="#approach">The Kalia touch</a>
+    </nav>
+    <a class="btn btn--primary header-order" href="#booking">Start an order <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span></span><span></span></button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#catalog">Our collections</a><a href="#approach">The Kalia touch</a><a href="#booking">Start an order</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="home" data-enter style="--h:1">
+    <div class="wrap hero-grid grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="gold-rule"></span> Kalia Flower Shop &amp; Gifts</p>
+        <h1>Flowers for<br>your business.<br><em>Gifts for your people.</em></h1>
+        <p class="lead">From the office reception to a client's celebration, make room for something thoughtful.</p>
+        <div class="hero-actions"><a href="#catalog" class="btn btn--primary">See our collections <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-note"><span class="note-mark" aria-hidden="true">✳</span><p>Corporate florals &amp; gifting<br><span>Available in Metro Manila</span></p></div>
+      </div>
+      <div class="hero-visual frame"><img src="assets/hero-arrangement.jpg" alt="Blush roses, white hydrangeas and eucalyptus arranged in a glass vase" width="1200" height="1800" fetchpriority="high" data-source="stand-in" data-subject="flower arrangement"></div>
+    </div>
+    <div class="wrap hero-bottom"><span>For your workplace. For your occasions.</span><a href="#catalog" aria-label="Scroll to collections">Scroll to collections <span aria-hidden="true">↓</span></a></div>
+  </section>
+
+  <section class="collection-section" id="catalog" style="--h:1">
+    <div class="wrap">
+      <div class="section-heading"><div><p class="eyebrow">The collections</p><h2>Flowers &amp; gifts,<br><em>with someone in mind.</em></h2></div><p>Flowers for company occasions, client gifts<br class="desktop-break"> and the spaces you work in.</p></div>
+      <div class="catalog" id="catalog-grid"></div>
+      <noscript><p>Please enable JavaScript to browse products and prepare an order.</p></noscript>
+      <div class="catalog-bottom"><p>Have a colour palette in mind? Add it to your order notes.</p><button type="button" class="text-button" id="editor-toggle" aria-expanded="false" aria-controls="upload-panel">Manage products <span aria-hidden="true">+</span></button></div>
+      <div class="upload-panel" id="upload-panel" hidden>
+        <div class="editor-heading"><h3>Add a product</h3><p>Saved in this browser only.</p></div>
+        <form id="add-product-form">
+          <div class="form-grid">
+            <div class="field"><label for="new-code">Item code</label><input id="new-code" maxlength="32" placeholder="KFS-105" required></div>
+            <div class="field"><label for="new-name">Product name</label><input id="new-name" maxlength="100" required></div>
+            <div class="field"><label for="new-price">Price (₱)</label><input id="new-price" type="number" min="1" max="1000000" step="1" required></div>
+            <div class="field"><label for="new-unit">Unit</label><input id="new-unit" value="set" maxlength="24" required></div>
+            <div class="field"><label for="new-image">Product photograph</label><input id="new-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><small>JPG, PNG, WebP or GIF, up to 2 MB.</small></div>
+            <div class="field"><label for="new-desc">Short description</label><textarea id="new-desc" rows="2" maxlength="240" required></textarea></div>
+          </div>
+          <p id="upload-error" class="form-error" role="alert"></p>
+          <button class="btn btn--primary" type="submit">Add product <span aria-hidden="true">+</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach-section" id="approach" data-moment="word-highlight" style="--h:1">
+    <div class="wrap approach-grid grid">
+      <div class="approach-photo frame"><img src="assets/img/photo-m138226685-1200.webp" alt="Hands trimming fresh stems at a florist's workbench" width="1200" height="800" loading="lazy" decoding="async" data-source="library-057" data-subject="hands"></div>
+      <div class="approach-copy"><p class="eyebrow">The Kalia touch</p><h2>Your flowers, your details.</h2><p class="mo-wh__text">The colour of the flowers. The message on the card. <strong>The person you have in mind.</strong></p><p class="approach-detail">Share your colour motif, ribbon message and occasion. Your notes help shape the arrangement.</p><a class="link" href="#booking">Plan your flowers <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="booking-section" id="booking" style="--h:1">
+    <div class="wrap">
+      <div class="section-heading booking-heading"><div><p class="eyebrow">Your floral order</p><h2>Your <em>floral order.</em></h2></div><p>Choose your arrangements.<br>Tell us who they're for.</p></div>
+      <div class="booking-layout">
+        <form id="order-form" class="order-form">
+          <div class="form-heading"><h3>Your details</h3></div>
+          <div class="form-grid">
+            <div class="field"><label for="company">Company / organisation</label><input id="company" name="Company_Name" autocomplete="organization" maxlength="150" placeholder="Your company name" required></div>
+            <div class="field"><label for="contact-person">Contact person</label><input id="contact-person" name="Contact_Person" autocomplete="name" maxlength="120" placeholder="Your full name" required></div>
+            <div class="field"><label for="email">Email or mobile number</label><input id="email" name="Client_Contact" maxlength="150" placeholder="How we can reach you" required></div>
+            <div class="field"><label for="event-date">Preferred delivery date</label><input id="event-date" name="Target_Date" type="date" required></div>
+            <div class="field full-width"><label for="notes">The details that matter <span>(optional)</span></label><textarea id="notes" name="Notes" rows="3" maxlength="2000" placeholder="Occasion, colour palette, card message and delivery address"></textarea></div>
+          </div>
+          <p class="order-notice">Download your order details to share with Kalia. Online sending is not connected yet.</p>
+          <p id="order-error" class="form-error" role="alert"></p>
+          <button type="submit" class="btn btn--primary" id="submit-btn">Download order details <span aria-hidden="true">↗</span></button>
+          <p id="order-receipt" class="receipt" role="status" hidden></p>
+        </form>
+        <aside class="order-summary panel" aria-labelledby="summary-title">
+          <div class="form-heading"><h3 id="summary-title">Your arrangements</h3></div>
+          <div id="item-picker-list" class="item-picker"></div>
+          <div class="summary-total"><div><span>Estimated total</span><small id="item-count">No items selected</small></div><strong id="estimate-display" aria-live="polite" aria-atomic="true">₱0</strong></div>
+          <p class="summary-footnote">Final arrangements, delivery and availability are subject to confirmation.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact" class="closing">
+  <div class="wrap footer-main"><div><p class="footer-wordmark">KALIA<span>Flower Shop &amp; Gifts</span></p><p>Flowers for the moments<br>that matter to your business.</p></div><div class="footer-links"><a href="#catalog">Our collections</a><a href="#booking">Start an order</a><span>Metro Manila, Philippines</span></div></div>
+  <div class="wrap footer-bottom"><span>© <span id="copyright-year">2026</span> Kalia Flower Shop &amp; Gifts</span><a href="credits.html">Photographs via Unsplash and Wikimedia Commons</a></div>
+</footer>
+<div id="toast" role="status" class="toast" hidden></div>
+<script type="module">
+  if (location.protocol !== 'file:') {
+    import('./assets/motion/motion.js');
+    import('./assets/moments/moments.js');
+  }
+</script>
+</body>
+</html>

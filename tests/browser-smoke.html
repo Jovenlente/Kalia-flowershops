@@ -1,0 +1,27 @@
+﻿<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kalia contact checks</title><style>body{font:16px system-ui;padding:30px;color:#352c20;background:#faf8f2}li{margin:10px}iframe{width:390px;height:844px;border:1px solid #ddd;position:absolute;left:-9999px}.pass{color:#765719}.fail{color:#a22}</style></head><body><h1>Kalia product enquiry checks</h1><p id="status">Running…</p><ol id="results"></ol><iframe src="../index.html" title="Kalia test page"></iframe><script>
+const list=document.getElementById('results'), frame=document.querySelector('iframe'), failures=[];
+function check(name,condition){const li=document.createElement('li');li.textContent=(condition?'PASS: ':'FAIL: ')+name;li.className=condition?'pass':'fail';list.append(li);if(!condition)failures.push(name)}
+frame.addEventListener('load',async()=>{const w=frame.contentWindow,d=w.document,before=w.localStorage.getItem('kalia_custom_products');
+try{
+w.localStorage.removeItem('kalia_custom_products');w.renderProducts();
+check('Four product cards render without an order form',d.querySelectorAll('.product-card').length===4&&!d.getElementById('order-form')&&!d.querySelector('.quantity-control'));
+const images=Array.from(d.querySelectorAll('.product-photo img'));for(const image of images)image.loading='eager';await Promise.all(images.map(image=>image.decode().catch(()=>{})));check('Product images load',images.every(i=>i.complete&&i.naturalWidth>0));
+check('All product prices display AED',Array.from(d.querySelectorAll('.product-price')).every(p=>p.textContent.includes('AED')));
+check('Customise and pre-order links include each matching product code',Array.from(d.querySelectorAll('.product-card')).every(card=>{const code=card.querySelector('.product-code').textContent;return Array.from(card.querySelectorAll('.product-request-link')).length===2&&Array.from(card.querySelectorAll('.product-request-link')).every(link=>new URL(link.href).searchParams.get('text').includes(code));}));
+for(const card of d.querySelectorAll('.product-card')){const name=card.querySelector('h3').textContent,code=card.querySelector('.product-code').textContent,wa=new URL(card.querySelector('.product-whatsapp').href),email=new URL(card.querySelector('.product-email').href);check(code+' WhatsApp and email include the chosen product',wa.pathname==='/971568908747'&&wa.searchParams.get('text').includes(name)&&wa.searchParams.get('text').includes(code)&&email.pathname==='kaliapresent@gmail.com'&&email.searchParams.get('subject').includes(code));}
+check('Contact section contains supplied address and email',d.getElementById('contact').textContent.includes('Shop 1 Al Sakhil St. Ras Al Khaima UAE')&&d.getElementById('contact').textContent.includes('kaliapresent@gmail.com'));
+const galleryDialog=d.getElementById('gallery-dialog'),openGallery=d.getElementById('gallery-open');
+check('Gallery starts with one compact preview and a closed pop-up',d.querySelectorAll('#gallery-preview img').length===1&&d.querySelector('#gallery-preview .gallery-card').getBoundingClientRect().height<500&&d.querySelectorAll('#gallery-grid img').length===0&&!galleryDialog.open);
+openGallery.click();check('Show more opens the pop-up with eight photos and a sticky minimize control',galleryDialog.open&&d.querySelectorAll('#gallery-grid img').length===8&&!d.getElementById('gallery-load-more').hidden&&w.getComputedStyle(d.querySelector('.gallery-dialog-heading')).position==='sticky');
+d.getElementById('gallery-minimize').click();check('Minimize closes the pop-up',!galleryDialog.open);
+openGallery.click();const morePhotos=d.getElementById('gallery-load-more');while(!morePhotos.hidden)morePhotos.click();check('Load more reveals all 41 photos without duplicates',d.querySelectorAll('#gallery-grid img').length===41&&morePhotos.hidden&&new Set(Array.from(d.querySelectorAll('#gallery-grid img'),image=>image.src)).size===41);
+check('No Philippine location or currency remains in the page',!(/Metro Manila|Philippines|₱/.test(d.body.textContent)));
+check('Gold buttons replace green accents',w.getComputedStyle(d.querySelector('.btn--primary')).backgroundColor==='rgb(148, 106, 30)');
+const menu=d.querySelector('.menu-toggle');menu.click();check('Mobile menu opens',menu.getAttribute('aria-expanded')==='true'&&!d.getElementById('mobile-nav').hidden);d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));check('Escape closes mobile menu',menu.getAttribute('aria-expanded')==='false');
+check('Product management controls are absent',!d.getElementById('editor-toggle')&&!d.getElementById('upload-panel')&&!d.getElementById('add-product-form'));
+w.localStorage.setItem('kalia_custom_products','broken');w.renderProducts();check('Corrupt storage recovers to the four products',d.querySelectorAll('.product-card').length===4);
+const anchors=Array.from(d.querySelectorAll('a[href^="#"]'));check('Every internal link has a destination',anchors.every(a=>d.getElementById(a.getAttribute('href').slice(1))));
+check('Mobile page has no horizontal overflow',d.documentElement.scrollWidth<=w.innerWidth);
+}catch(error){check('Unexpected browser error: '+error.stack,false)}finally{if(before===null)w.localStorage.removeItem('kalia_custom_products');else w.localStorage.setItem('kalia_custom_products',before);document.getElementById('status').textContent=failures.length?'FAILED: '+failures.length+' checks':'ALL '+list.children.length+' CHECKS PASSED';document.body.dataset.testResult=failures.length?'fail':'pass';}
+});
+</script></body></html>
